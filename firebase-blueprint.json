@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user settings and medicine alert preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultLowStockThreshold": {
+          "type": "integer"
+        },
+        "reminderDays": {
+          "type": "array"
+        },
+        "storageLocations": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "defaultLowStockThreshold",
+        "reminderDays",
+        "storageLocations",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Medicine": {
+      "title": "Medicine",
+      "description": "A household medicine record stored in the user's inventory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Tablets", "Syrups", "Capsules", "Injections", "Ointments", "Drops"]
+        },
+        "batchNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "mfgDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "expiryDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "lowStockThreshold": {
+          "type": "integer"
+        },
+        "storageLocation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "familyMemberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "familyMemberName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 32000
+        },
+        "acknowledgedAlert": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "category",
+        "batchNumber",
+        "mfgDate",
+        "expiryDate",
+        "quantity",
+        "unit",
+        "lowStockThreshold",
+        "storageLocation",
+        "familyMemberId",
+        "familyMemberName",
+        "notes",
+        "imageUrl",
+        "acknowledgedAlert",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "A household profile for grouping medicines by family member.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "relation",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User account profile, alert preferences, and household storage locations."
+    },
+    "/users/{userId}/medicines/{medicineId}": {
+      "schema": {
+        "$ref": "#/entities/Medicine"
+      },
+      "description": "Private household medicine records owned by the user."
+    },
+    "/users/{userId}/familyMembers/{memberId}": {
+      "schema": {
+        "$ref": "#/entities/FamilyMember"
+      },
+      "description": "Family member profiles associated with the user's household."
+    }
+  }
+}
